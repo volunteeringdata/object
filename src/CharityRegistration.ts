@@ -1,8 +1,8 @@
 import {
     LiteralAs,
     LiteralFrom,
-    RequiredAs,
-    RequiredFrom,
+    OptionalAs,
+    OptionalFrom,
     TermAs,
     TermFrom,
     TermWrapper
@@ -11,28 +11,28 @@ import { VOLUNTEERING } from "./Vocabulary.js"
 import { Organisation } from "./Organisation.js"
 
 export class CharityRegistration extends TermWrapper {
-    get registrationNumber(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.charityRegistrationRegistrationNumber, LiteralAs.string)
+    get registrationNumber(): string | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.charityRegistrationRegistrationNumber, LiteralAs.string)
     }
 
-    set registrationNumber(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.charityRegistrationRegistrationNumber, value, LiteralFrom.string)
+    set registrationNumber(value: string | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.charityRegistrationRegistrationNumber, value, LiteralFrom.string)
     }
 
     /** The body that keeps the register, such as a national charity regulator. */
-    get registrar(): TermWrapper {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.charityRegistrationRegistrar, TermAs.instance(TermWrapper))
+    get registrar(): TermWrapper | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.charityRegistrationRegistrar, TermAs.instance(TermWrapper))
     }
 
-    set registrar(value: TermWrapper) {
-        RequiredAs.object(this, VOLUNTEERING.charityRegistrationRegistrar, value, TermFrom.instance)
+    set registrar(value: TermWrapper | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.charityRegistrationRegistrar, value, TermFrom.instance)
     }
 
-    get organisation(): Organisation {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.charityRegistrationOrganisation, TermAs.instance(Organisation))
+    get organisation(): Organisation | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.charityRegistrationOrganisation, TermAs.instance(Organisation))
     }
 
-    set organisation(value: Organisation) {
-        RequiredAs.object(this, VOLUNTEERING.charityRegistrationOrganisation, value, TermFrom.instance)
+    set organisation(value: Organisation | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.charityRegistrationOrganisation, value, TermFrom.instance)
     }
 }

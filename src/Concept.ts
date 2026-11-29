@@ -1,4 +1,4 @@
-import { LiteralAs, LiteralFrom, RequiredAs, RequiredFrom, SetFrom, TermWrapper } from "@rdfjs/wrapper"
+import { LiteralAs, LiteralFrom, OptionalAs, OptionalFrom, RequiredAs, RequiredFrom, SetFrom, TermWrapper } from "@rdfjs/wrapper"
 import { SKOS } from "./Vocabulary.js"
 
 export class Concept extends TermWrapper {
@@ -10,12 +10,12 @@ export class Concept extends TermWrapper {
         RequiredAs.object(this, SKOS.prefLabel, value, LiteralFrom.string)
     }
 
-    get definition(): string {
-        return RequiredFrom.subjectPredicate(this, SKOS.definition, LiteralAs.string)
+    get definition(): string | undefined {
+        return OptionalFrom.subjectPredicate(this, SKOS.definition, LiteralAs.string)
     }
 
-    set definition(value: string) {
-        RequiredAs.object(this, SKOS.definition, value, LiteralFrom.string)
+    set definition(value: string | undefined) {
+        OptionalAs.object(this, SKOS.definition, value, LiteralFrom.string)
     }
 
     get altLabel(): Set<string> {

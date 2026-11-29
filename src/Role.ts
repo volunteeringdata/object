@@ -41,20 +41,20 @@ export class Role extends TermWrapper {
         return Mapping.languageDictionary(this, VOLUNTEERING.roleCommitment, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
-    get allowsRemoteParticipation(): boolean {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.roleAllowsRemoteParticipation, LiteralAs.boolean)
+    get allowsRemoteParticipation(): boolean | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.roleAllowsRemoteParticipation, LiteralAs.boolean)
     }
 
-    set allowsRemoteParticipation(value: boolean) {
-        RequiredAs.object(this, VOLUNTEERING.roleAllowsRemoteParticipation, value, LiteralFrom.boolean)
+    set allowsRemoteParticipation(value: boolean | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.roleAllowsRemoteParticipation, value, LiteralFrom.boolean)
     }
 
-    get applyLink(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.roleApplyLink, NamedNodeAs.url)
+    get applyLink(): URL | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.roleApplyLink, NamedNodeAs.url)
     }
 
-    set applyLink(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.roleApplyLink, value, NamedNodeFrom.url)
+    set applyLink(value: URL | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.roleApplyLink, value, NamedNodeFrom.url)
     }
 
     get minimumAge(): number | undefined {

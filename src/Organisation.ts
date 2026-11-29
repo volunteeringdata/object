@@ -4,6 +4,8 @@ import {
     Mapping,
     NamedNodeAs,
     NamedNodeFrom,
+    OptionalAs,
+    OptionalFrom,
     RequiredAs,
     RequiredFrom,
     SetFrom,
@@ -30,24 +32,24 @@ export class Organisation extends TermWrapper {
         return Mapping.languageDictionary(this, VOLUNTEERING.organisationDescription, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
-    get website(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationWebsite, NamedNodeAs.url)
+    get website(): URL | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.organisationWebsite, NamedNodeAs.url)
     }
 
-    set website(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.organisationWebsite, value, NamedNodeFrom.url)
+    set website(value: URL | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.organisationWebsite, value, NamedNodeFrom.url)
     }
 
     get charityRegistration(): Set<CharityRegistration> {
         return SetFrom.subjectPredicate(this, VOLUNTEERING.organisationCharityRegistration, TermAs.instance(CharityRegistration), TermFrom.instance)
     }
 
-    get image(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationImage, NamedNodeAs.url)
+    get image(): URL | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.organisationImage, NamedNodeAs.url)
     }
 
-    set image(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.organisationImage, value, NamedNodeFrom.url)
+    set image(value: URL | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.organisationImage, value, NamedNodeFrom.url)
     }
 
     get activity(): Set<Activity> {

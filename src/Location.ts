@@ -14,20 +14,20 @@ import { VOLUNTEERING } from "./Vocabulary.js"
 import { Session } from "./Session.js"
 
 export class Location extends TermWrapper {
-    get name(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.locationName, LiteralAs.string)
+    get name(): string | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.locationName, LiteralAs.string)
     }
 
-    set name(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.locationName, value, LiteralFrom.string)
+    set name(value: string | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.locationName, value, LiteralFrom.string)
     }
 
-    get address(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.locationAddress, LiteralAs.string)
+    get address(): string | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.locationAddress, LiteralAs.string)
     }
 
-    set address(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.locationAddress, value, LiteralFrom.string)
+    set address(value: string | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.locationAddress, value, LiteralFrom.string)
     }
 
     get latitude(): number {

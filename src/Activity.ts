@@ -30,20 +30,20 @@ export class Activity extends TermWrapper {
         return Mapping.languageDictionary(this, VOLUNTEERING.activityDescription, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
-    get requiresEmergencyParticipation(): boolean {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.activityRequiresEmergencyParticipation, LiteralAs.boolean)
+    get requiresEmergencyParticipation(): boolean | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.activityRequiresEmergencyParticipation, LiteralAs.boolean)
     }
 
-    set requiresEmergencyParticipation(value: boolean) {
-        RequiredAs.object(this, VOLUNTEERING.activityRequiresEmergencyParticipation, value, LiteralFrom.boolean)
+    set requiresEmergencyParticipation(value: boolean | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.activityRequiresEmergencyParticipation, value, LiteralFrom.boolean)
     }
 
-    get image(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.activityImage, NamedNodeAs.url)
+    get image(): URL | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.activityImage, NamedNodeAs.url)
     }
 
-    set image(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.activityImage, value, NamedNodeFrom.url)
+    set image(value: URL | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.activityImage, value, NamedNodeFrom.url)
     }
 
     get publishStartDate(): Date | undefined {
