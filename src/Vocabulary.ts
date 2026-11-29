@@ -31,6 +31,9 @@ export const VOLUNTEERING = {
     sessionTime: `${v}sessionTime`,
 
     Time: `${v}Time`,
+    WeekdayTimePeriod: `${v}WeekdayTimePeriod`,
+    timeBeginning: `${v}timeBeginning`,
+    timeEnd: `${v}timeEnd`,
     timeSession: `${v}timeSession`,
 
     Role: `${v}Role`,

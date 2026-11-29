@@ -1,19 +1,20 @@
-import { LiteralAs, RequiredFrom, SetFrom, TermAs, TermFrom, TermWrapper } from "@rdfjs/wrapper"
+import { LiteralAs, LiteralFrom, Mapping, RequiredFrom, SetFrom, TermAs, TermFrom, TermWrapper } from "@rdfjs/wrapper"
 import { Instant } from "./Time/Instant.js"
-import { RDFS, TIME, VOLUNTEERING } from "./Vocabulary.js"
+import { RDFS, VOLUNTEERING } from "./Vocabulary.js"
 import { Session } from "./Session.js"
 
 export class Time extends TermWrapper {
-    get label(): string {
-        return RequiredFrom.subjectPredicate(this, RDFS.label, LiteralAs.string)
+    /** Label keyed by language tag. */
+    get label(): Map<string, string> {
+        return Mapping.languageDictionary(this, RDFS.label, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
-    get hasBeginning(): Instant {
-        return RequiredFrom.subjectPredicate(this, TIME.hasBeginning, TermAs.instance(Instant))
+    get beginning(): Instant {
+        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.timeBeginning, TermAs.instance(Instant))
     }
 
-    get hasEnd(): Instant {
-        return RequiredFrom.subjectPredicate(this, TIME.hasEnd, TermAs.instance(Instant))
+    get end(): Instant {
+        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.timeEnd, TermAs.instance(Instant))
     }
 
     get session(): Set<Session> {
