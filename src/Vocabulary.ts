@@ -4,10 +4,15 @@ export const VOLUNTEERING = {
     organisationName: `${v}organisationName`,
     organisationDescription: `${v}organisationDescription`,
     organisationWebsite: `${v}organisationWebsite`,
-    organisationCharityNumber: `${v}organisationCharityNumber`,
+    organisationCharityRegistration: `${v}organisationCharityRegistration`,
     organisationImage: `${v}organisationImage`,
     organisationActivity: `${v}organisationActivity`,
     organisationCause: `${v}organisationCause`,
+
+    CharityRegistration: `${v}CharityRegistration`,
+    charityRegistrationOrganisation: `${v}charityRegistrationOrganisation`,
+    charityRegistrationRegistrar: `${v}charityRegistrationRegistrar`,
+    charityRegistrationRegistrationNumber: `${v}charityRegistrationRegistrationNumber`,
 
     Activity: `${v}Activity`,
     activityTitle: `${v}activityTitle`,

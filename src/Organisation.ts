@@ -1,6 +1,9 @@
 import {
     LiteralAs,
     LiteralFrom,
+    Mapping,
+    NamedNodeAs,
+    NamedNodeFrom,
     RequiredAs,
     RequiredFrom,
     SetFrom,
@@ -10,6 +13,7 @@ import {
 } from "@rdfjs/wrapper"
 import { VOLUNTEERING } from "./Vocabulary.js"
 import { Activity } from "./Activity.js"
+import { CharityRegistration } from "./CharityRegistration.js"
 import { Concept } from "./Concept.js"
 
 export class Organisation extends TermWrapper {
@@ -21,36 +25,29 @@ export class Organisation extends TermWrapper {
         RequiredAs.object(this, VOLUNTEERING.organisationName, value, LiteralFrom.string)
     }
 
-    get description(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationDescription, LiteralAs.string)
-    }
-
-    set description(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.organisationDescription, value, LiteralFrom.string)
+    /** Description keyed by language tag. */
+    get description(): Map<string, string> {
+        return Mapping.languageDictionary(this, VOLUNTEERING.organisationDescription, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
     get website(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationWebsite, LiteralAs.url)
+        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationWebsite, NamedNodeAs.url)
     }
 
     set website(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.organisationWebsite, value, LiteralFrom.anyUriUrl)
+        RequiredAs.object(this, VOLUNTEERING.organisationWebsite, value, NamedNodeFrom.url)
     }
 
-    get charityNumber(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationCharityNumber, LiteralAs.string)
-    }
-
-    set charityNumber(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.organisationCharityNumber, value, LiteralFrom.string)
+    get charityRegistration(): Set<CharityRegistration> {
+        return SetFrom.subjectPredicate(this, VOLUNTEERING.organisationCharityRegistration, TermAs.instance(CharityRegistration), TermFrom.instance)
     }
 
     get image(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationImage, LiteralAs.url)
+        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationImage, NamedNodeAs.url)
     }
 
     set image(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.organisationImage, value, LiteralFrom.anyUriUrl)
+        RequiredAs.object(this, VOLUNTEERING.organisationImage, value, NamedNodeFrom.url)
     }
 
     get activity(): Set<Activity> {
