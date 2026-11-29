@@ -1,6 +1,12 @@
+import type { DataFactory, Term } from "@rdfjs/types"
 import {
     LiteralAs,
     LiteralFrom,
+    Mapping,
+    NamedNodeAs,
+    NamedNodeFrom,
+    OptionalAs,
+    OptionalFrom,
     RequiredAs,
     RequiredFrom,
     SetFrom,
@@ -8,26 +14,20 @@ import {
     TermFrom,
     TermWrapper
 } from "@rdfjs/wrapper"
-import { VOLUNTEERING } from "./Vocabulary.js"
+import { VOLUNTEERING, XSD } from "./Vocabulary.js"
 import { Organisation } from "./Organisation.js"
 import { Role } from "./Role.js"
 import { Session } from "./Session.js"
 
 export class Activity extends TermWrapper {
-    get title(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.organisationTitle, LiteralAs.string)
+    /** Title keyed by language tag. */
+    get title(): Map<string, string> {
+        return Mapping.languageDictionary(this, VOLUNTEERING.activityTitle, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
-    set title(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.organisationTitle, value, LiteralFrom.string)
-    }
-
-    get description(): string {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.activityDescription, LiteralAs.string)
-    }
-
-    set description(value: string) {
-        RequiredAs.object(this, VOLUNTEERING.activityDescription, value, LiteralFrom.string)
+    /** Description keyed by language tag. */
+    get description(): Map<string, string> {
+        return Mapping.languageDictionary(this, VOLUNTEERING.activityDescription, LiteralAs.langTuple, LiteralFrom.langTuple)
     }
 
     get requiresEmergencyParticipation(): boolean {
@@ -39,11 +39,27 @@ export class Activity extends TermWrapper {
     }
 
     get image(): URL {
-        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.activityImage, LiteralAs.url)
+        return RequiredFrom.subjectPredicate(this, VOLUNTEERING.activityImage, NamedNodeAs.url)
     }
 
     set image(value: URL) {
-        RequiredAs.object(this, VOLUNTEERING.activityImage, value, LiteralFrom.anyUriUrl)
+        RequiredAs.object(this, VOLUNTEERING.activityImage, value, NamedNodeFrom.url)
+    }
+
+    get publishStartDate(): Date | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.activityPublishStartDate, LiteralAs.date)
+    }
+
+    set publishStartDate(value: Date | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.activityPublishStartDate, value, xsdDate)
+    }
+
+    get publishEndDate(): Date | undefined {
+        return OptionalFrom.subjectPredicate(this, VOLUNTEERING.activityPublishEndDate, LiteralAs.date)
+    }
+
+    set publishEndDate(value: Date | undefined) {
+        OptionalAs.object(this, VOLUNTEERING.activityPublishEndDate, value, xsdDate)
     }
 
     get organisation(): Organisation {
@@ -61,4 +77,9 @@ export class Activity extends TermWrapper {
     get session(): Set<Session> {
         return SetFrom.subjectPredicate(this, VOLUNTEERING.activitySession, TermAs.instance(Session), TermFrom.instance)
     }
+}
+
+// LiteralFrom.date writes a full timestamp, which is not a valid xsd:date lexical form.
+function xsdDate(value: Date, factory: DataFactory): Term {
+    return factory.literal(value.toISOString().slice(0, 10), factory.namedNode(XSD.date))
 }

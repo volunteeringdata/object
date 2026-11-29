@@ -10,10 +10,12 @@ export const VOLUNTEERING = {
     organisationCause: `${v}organisationCause`,
 
     Activity: `${v}Activity`,
-    organisationTitle: `${v}organisationTitle`,
+    activityTitle: `${v}activityTitle`,
     activityDescription: `${v}activityDescription`,
     activityRequiresEmergencyParticipation: `${v}activityRequiresEmergencyParticipation`,
     activityImage: `${v}activityImage`,
+    activityPublishStartDate: `${v}activityPublishStartDate`,
+    activityPublishEndDate: `${v}activityPublishEndDate`,
     activityOrganisation: `${v}activityOrganisation`,
     activityRole: `${v}activityRole`,
     activitySession: `${v}activitySession`,
@@ -58,6 +60,11 @@ export const TIME = {
     minute: `${t}minute`,
     second: `${t}second`,
     inDateTime: `${t}inDateTime`,
+} as const
+
+const x = "http://www.w3.org/2001/XMLSchema#"
+export const XSD = {
+    date: `${x}date`,
 } as const
 
 const r = "http://www.w3.org/2000/01/rdf-schema#"
