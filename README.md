@@ -5,6 +5,8 @@
 
 RDF mapping classes for [volunteering data](https://standard.volunteeringdata.io/ontology/#volunteering-data-model).
 
+The classes follow the [volunteering data ontology](https://github.com/volunteeringdata/ontology).
+
 
 ## License
 
