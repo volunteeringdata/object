@@ -1,4 +1,3 @@
-import type { DataFactory, Term } from "@rdfjs/types"
 import {
     LiteralAs,
     LiteralFrom,
@@ -14,7 +13,7 @@ import {
     TermFrom,
     TermWrapper
 } from "@rdfjs/wrapper"
-import { VOLUNTEERING, XSD } from "./Vocabulary.js"
+import { VOLUNTEERING } from "./Vocabulary.js"
 import { Organisation } from "./Organisation.js"
 import { Role } from "./Role.js"
 import { Session } from "./Session.js"
@@ -51,7 +50,7 @@ export class Activity extends TermWrapper {
     }
 
     set publishStartDate(value: Date | undefined) {
-        OptionalAs.object(this, VOLUNTEERING.activityPublishStartDate, value, xsdDate)
+        OptionalAs.object(this, VOLUNTEERING.activityPublishStartDate, value, LiteralFrom.date)
     }
 
     get publishEndDate(): Date | undefined {
@@ -59,7 +58,7 @@ export class Activity extends TermWrapper {
     }
 
     set publishEndDate(value: Date | undefined) {
-        OptionalAs.object(this, VOLUNTEERING.activityPublishEndDate, value, xsdDate)
+        OptionalAs.object(this, VOLUNTEERING.activityPublishEndDate, value, LiteralFrom.date)
     }
 
     get organisation(): Organisation {
@@ -77,9 +76,4 @@ export class Activity extends TermWrapper {
     get session(): Set<Session> {
         return SetFrom.subjectPredicate(this, VOLUNTEERING.activitySession, TermAs.instance(Session), TermFrom.instance)
     }
-}
-
-// LiteralFrom.date writes a full timestamp, which is not a valid xsd:date lexical form.
-function xsdDate(value: Date, factory: DataFactory): Term {
-    return factory.literal(value.toISOString().slice(0, 10), factory.namedNode(XSD.date))
 }
